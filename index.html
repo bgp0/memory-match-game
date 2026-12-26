@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PairUp — Memory Match Game</title>
+<meta name="description" content="A responsive memory matching game with three difficulties, three card themes, timer, move counter, scoring and saved best results.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">🧠 PairUp</p>
+    <h1>Flip. Remember.<br><span>Match them all.</span></h1>
+    <p class="lede">A memory matching game with three difficulties, three card themes, a live timer and a score that rewards a sharp memory — fewer moves and faster finishes earn more.</p>
+    <div class="controls" role="group" aria-label="Game settings">
+      <label>Difficulty
+        <select id="difficulty">
+          <option value="easy">Easy · 6 pairs</option>
+          <option value="medium" selected>Medium · 8 pairs</option>
+          <option value="hard">Hard · 12 pairs</option>
+        </select>
+      </label>
+      <label>Theme
+        <select id="theme">
+          <option value="animals" selected>🦁 Animals</option>
+          <option value="food">🍓 Food</option>
+          <option value="space">🚀 Space</option>
+        </select>
+      </label>
+      <button id="newGame" class="btn primary" type="button">↻ New game</button>
+      <button id="peek" class="btn" type="button">👀 Peek (3s)</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" aria-label="Game statistics">
+    <div class="stat"><span id="moves">0</span><small>Moves</small></div>
+    <div class="stat"><span id="matched">0 / 8</span><small>Pairs matched</small></div>
+    <div class="stat"><span id="timer">0:00</span><small>Time</small></div>
+    <div class="stat"><span id="score">0</span><small>Score</small></div>
+    <div class="stat"><span id="best">—</span><small>Best (this level)</small></div>
+  </section>
+
+  <p id="status" class="status" role="status" aria-live="polite">Pick a card to start. The timer begins on your first flip.</p>
+
+  <section id="board" class="board medium" aria-label="Memory cards"></section>
+
+  <section id="win" class="win" hidden>
+    <h2>🎉 Board cleared!</h2>
+    <p id="winText"></p>
+    <button id="playAgain" class="btn primary" type="button">Play again</button>
+  </section>
+
+  <section class="how">
+    <h2>How scoring works</h2>
+    <div class="cards">
+      <article><h3>🃏 Match pairs</h3><p>Flip two cards per move. Matching pairs stay face up; misses flip back after a short pause so you can memorise them.</p></article>
+      <article><h3>⭐ Earn points</h3><p>Every pair is worth 100 points. Finishing adds a bonus for speed and for beating the perfect-memory move count.</p></article>
+      <article><h3>👀 One peek</h3><p>Stuck? Peek reveals the whole board for three seconds — once per game, and it costs 50 points.</p></article>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">PairUp · Built with HTML, CSS and vanilla JavaScript · Best scores are saved in your browser only.</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
